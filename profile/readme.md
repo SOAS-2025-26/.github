@@ -1,32 +1,32 @@
-Servisno orijentisana arhitektura sistema 2025/26
+# Servisno orijentisana arhitektura sistema 2025/26
 
-Projektni zadatak
+## Projektni zadatak
 
-# Aplikacija za razmenu običnih(fiat) i crypto valuta
+## Aplikacija za razmenu običnih(fiat) i crypto valuta
 
 
 
-Obavezne tehnologije za izradu projekta:
+## Obavezne tehnologije za izradu projekta:
 
-## Maven
+### Maven
 
-Java programski jezik
+### Java programski jezik
 
-## Docker
+### Docker
 
-H2 in-memory baza podataka
+### H2 in-memory baza podataka
 
-Angular ili React framework
+### Angular ili React framework
 
 Za realizaciju ove aplikacije neophodno je napraviti sledeće mikroservise:
 
-# Naming server (Obavezan mikroservis)
+## Naming server (Obavezan mikroservis)
 
 Mikroservis koji predstavlja Eureka server, svi mikroservisi u okviru aplikacije moraju biti registrovani na spomenuti server.
 
 Preporučeni port na kome se mikroservis pokreće: 8761
 
-# Users service (Obavezan mikroservis – 5 bodova)
+## Users service (Obavezan mikroservis – 5 bodova)
 
 Mikroservis koji komunicira sa H2 bazom podataka u okviru koje se čuvaju podaci o korisnicima aplikacije. Za svakog korisnika se beleži id,email adresa, lozinka i uloga. Svaki korisnik može da poseduje samo jednu od sledećih uloga: OWNER,ADMIN,USER.
 
@@ -50,7 +50,7 @@ U sistemu može postojati samo jedan korisnik sa ulogom OWNER. Preporučeni port
 
 
 
-# Currency exchange
+## Currency exchange
 
 Mikroservis koji komunicira sa eksternim API servisom kako bi pribavio kurseve za razmenu običnih fiat valuta.
 
@@ -62,7 +62,7 @@ Preporučeni port na kome se mikroservis pokreće: 8000
 
 
 
-# Currency conversion (5 bodova)
+## Currency conversion (5 bodova)
 
 Mikroservis koji predstavlja end-point korisničkih zahteva za razmenu fiat valuta. Prilikom korisničkog zahteva ovaj mikroservis identifikuje količinu valute za razmenu i vrši  proveru korisničkih sredstava na odgovarajućem računu (bank account) – ukoliko korisnik poseduje dovoljnu količinu sredstava vrši se razmena valuta na osnovu postojećeg kursa koji se dobija komunikacijom sa currency-exchange mikroservisom. Ovaj servis dozvoljava razmenu valuta koje su dostupne na korisnikovom računu u bilo koju valutu koja je dostupna na eksternom API-ju, što shodno izaziva izmene na korisnikovom bankovnom računu.
 
@@ -80,7 +80,7 @@ Preporučeni port na kome se mikroservis pokreće: 8100
 
 
 
-# Bank account (5 bodova)
+## Bank account (5 bodova)
 
 Mikroservis koji komunicira sa H2 bazom podataka u okviru koje se nalaze podaci o korisničkim bankovnim računima -  koji nose informaciju o količini svake fiat valute koje vlasnik računa poseduje. Strukturalno data tabela bi trebalo da nosi informaciju o ID-u, e-mail adresi korisnika, kodu valute koje korisnik poseduje kao i o količini te valute.
 
@@ -106,7 +106,7 @@ Preporučeni port na kome se mikroservis pokreće: 8200
 
 
 
-# Crypto wallet (5 bodova)
+## Crypto wallet (5 bodova)
 
 Mikroservis koji komunicira sa H2 bazom podataka u okviru koje se nalaze podaci o korisničkim kripto novčanicima -  koji nose informaciju o količini svake kripto valute koje vlasnik novčanika poseduje. Strukturalno data tabela bi trebalo da nosi informaciju o ID-u, e-mail adresi korisnika, kodu kritpo valute koje korisnik poseduje kao i o količini te valute.
 
@@ -132,7 +132,7 @@ Ukoliko je tokom korišćena aplikacije izbrisan korisnik sa ulogom USER koji po
 
 Preporučeni port na kome se mikroservis pokreće: 8300
 
-# Crypto exchange (5 bodova)
+## Crypto exchange (5 bodova)
 
 Mikroservis koji komunicira sa eksternim API servisom kako bi pribavio kurseve za razmenu crypto valuta. Dozvoljeno je koristiti API po izboru, trebalo bi da podržava najveće crypto valute.
 
@@ -146,7 +146,7 @@ Preporučeni port na kome se mikroservis pokreće: 8400
 
 
 
-# Trade service (15 bodova)
+## Trade service (15 bodova)
 
 Mikroservis koji obezbeđuje funkcionalnosti razmene običnih(fiat) i crypto valuta.
 
@@ -176,17 +176,17 @@ Preporučeni port na kome se mikroservis pokreće: 8600
 
 
 
-# API Gateway (Obavezan mikroservis)
+## API Gateway (Obavezan mikroservis)
 
 Mikroservis koji predstavlja ulaznu tačku aplikacije, ka njemu se šalju svi korisnički zahtevi. API Gateway mora biti pokrenut na portu 8765.
 
 Korisnički zahtevi ka određenim mikroservisima moraju da imaju sledeću formu:
 
-## localhost:8765/currency-conversion?from=X&to=Y&quantity=Q
+### localhost:8765/currency-conversion?from=X&to=Y&quantity=Q
 
 Zahtev za razmenu običnih(fiat) valuta, Q predstavlja količinu X valute koja se razmenjuje za Y valutu
 
-## localhost:8765/trade-service?from=X&to=Y&quantity=Q
+### localhost:8765/trade-service?from=X&to=Y&quantity=Q
 
 Zahtev za razmenu valuta, Q predstavlja količinu X valute koja se razmenjuje za Y valutu.
 
@@ -194,7 +194,7 @@ Na nivou API-Gateway-a je obavezna implementacija basic autentikacije, bez spome
 
 
 
-# 10.       Service Library i Util zavisnosti (10 bodova)
+## 10.       Service Library i Util zavisnosti (10 bodova)
 
 
 
@@ -206,7 +206,7 @@ Util projekat služi za postavke globalnog upravljanja izuzecima za sve mikroser
 
 
 
-# Docker (15 bodova):
+## Docker (15 bodova):
 
 Neophodno je napraviti slike (image) za sve predate mikroservise
 
@@ -220,19 +220,19 @@ Nije potrebno dokerizovanje front-end dela aplikacije
 
 
 
-# Korisnički interfejs (30 bodova)
+## Korisnički interfejs (30 bodova)
 
 Funkcionalnost aplikacije predstaviti putem korisničkog interfejsa koji se realizuje putem React ili Angular framework-a. Dati interfejs bi trebalo da predstavi funkcionalnosti svih kreiranih servisa izuzev naming-server-a i api-gateway-a. Sve funkcionalnosti izuzev currency-exchange i crypto-exchange bi trebalo da stoje iza Login stranice, odnosno, samo ulogovani korisnici mogu da ih koriste.
 
 
 
-# Dodatne specifikacije (5 bodova)
+## Dodatne specifikacije (5 bodova)
 
 U okviru trade mikroservisa implementirati fault tolerance mehanizam (circuit breaker ili retry)
 
 
 
-# Predaja projekta:
+## Predaja projekta:
 
 Celokupan kod aplikacije se predaje na repozitorijum koji vam je     	dodeljen u okviru sledećeg classroom-a:  https://github.com/SOAS-2025-26
 
@@ -246,7 +246,7 @@ Kredencijali za sve korisnike u sistemu
 
 
 
-# Napomene:
+## Napomene:
 
 
 
@@ -262,4 +262,4 @@ Odbranu projekta je moguće prijaviti u bilo kom roku s tim što se prijava vrš
 
 Za sva dodatna pitanja kao i prijavu odbrane projekta obratiti se na:
 
-o vfficial98@gmail.com
+ vfficial98@gmail.com
